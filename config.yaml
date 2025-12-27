@@ -1,0 +1,29 @@
+# Market Mastermind Configuration 
+ 
+database: 
+  driver: sqlite 
+  database: data/trading_sim.db 
+ 
+market: 
+  default_symbols: 
+    - AAPL 
+    - MSFT 
+    - GOOGL 
+    - TSLA 
+    - SPY 
+  data_source: yfinance 
+  update_interval: 300  # seconds 
+ 
+simulation: 
+  starting_balance: 10000.00 
+  commission_rate: 0.001  # 0.1% 
+  risk_free_rate: 0.02  # 2% annual 
+ 
+risk_parameters: 
+  max_position_size: 0.25  # 25% of portfolio 
+  max_drawdown_limit: 0.15  # 15% 
+  volatility_threshold: 0.30  # 30% annualized 
+ 
+ui: 
+  theme: dark 
+  refresh_rate: 1000  # ms 
