@@ -1,0 +1,68 @@
+{
+  "timestamp": "2025-12-27T16:05:54.616504",
+  "starting_balance": 10000,
+  "final_value": 10000.0,
+  "trades": [
+    {
+      "symbol": "AAPL",
+      "action": "BUY",
+      "quantity": 10,
+      "price": 273.25,
+      "reason": "Strong earnings momentum",
+      "timestamp": "2025-12-27 16:05:51",
+      "metrics": {
+        "volatility": 14.354205304727055,
+        "trend": "UP",
+        "volume_trend": "LOW",
+        "price_vs_avg": -0.7072524493797139
+      }
+    },
+    {
+      "symbol": "MSFT",
+      "action": "BUY",
+      "quantity": 5,
+      "price": 487.7850036621094,
+      "reason": "Cloud growth story",
+      "timestamp": "2025-12-27 16:05:53",
+      "metrics": {
+        "volatility": 20.23582521974543,
+        "trend": "DOWN",
+        "volume_trend": "HIGH",
+        "price_vs_avg": 0.48412904779377985
+      }
+    },
+    {
+      "symbol": "TSLA",
+      "action": "BUY",
+      "quantity": 3,
+      "price": 475.19000244140625,
+      "reason": "EV market leadership",
+      "timestamp": "2025-12-27 16:05:53",
+      "metrics": {
+        "volatility": 37.59679815685503,
+        "trend": "UP",
+        "volume_trend": "HIGH",
+        "price_vs_avg": 7.263541095314308
+      }
+    },
+    {
+      "symbol": "AAPL",
+      "action": "SELL",
+      "quantity": 5,
+      "price": 273.25,
+      "reason": "Taking partial profits",
+      "timestamp": "2025-12-27 16:05:54",
+      "metrics": {
+        "volatility": 14.354205304727055,
+        "trend": "UP",
+        "volume_trend": "LOW",
+        "price_vs_avg": -0.7072524493797139
+      }
+    }
+  ],
+  "portfolio": {
+    "AAPL": 5,
+    "MSFT": 5,
+    "TSLA": 3
+  }
+}

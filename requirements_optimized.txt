@@ -1,0 +1,86 @@
+## requirements_optimized.txt
+# Purpose: An "optimized" set of Python package pins chosen for
+#          wide wheel availability on Windows and to minimize
+#          build-time dependency issues (C-extensions, compilers).
+# Motivation: Provide a working, reproducible environment that's
+#             easy for Windows users to install via pip without
+#             requiring compilation of heavy packages.
+# Technique: Pin specific versions known to have binary wheels
+#            on common platforms (Windows/macOS/Linux) and group
+#            packages by functional area with inline notes.
+
+## Core numerical/data libraries
+# `numpy` provides fast array mathematics and is a foundational
+# requirement for `pandas`, `scipy`, and many ML/finance libs.
+# Requirement: binary wheels exist for the pinned version on Windows,
+#              avoids needing a C compiler during install.
+numpy==1.26.4  # Stable, wheel-friendly for Windows
+
+# `pandas` provides DataFrame and time-series handling used across
+# the project for historical price data, aggregation, and I/O.
+# Requirement: depends on `numpy` above; pin to avoid breaking API changes.
+pandas==2.2.2  # Wheel available; compatible with numpy 1.26
+
+## Web / API layer (if you build a web dashboard)
+# `fastapi` - modern, async web framework used for small APIs and dashboards.
+# Technique: lightweight async endpoints; good for serving insights.
+fastapi==0.104.1
+
+# `uvicorn` - ASGI server commonly used to run `fastapi` apps in production/dev.
+# Requirement: used when running an HTTP server locally or in CI.
+uvicorn==0.24.0
+
+# `pydantic` - data validation and settings management used by FastAPI
+# Technique: provides typed models for request/response and config parsing.
+pydantic==2.5.0
+
+## Database / Async DB access
+# `sqlalchemy` - core SQL toolkit and ORM for structured persistence needs.
+# Requirement: used for production-grade storage or experiments with a SQL DB.
+sqlalchemy==2.0.23
+
+# `databases` - async-friendly wrapper that works well with SQLAlchemy core.
+# Technique: allows async DB queries in FastAPI endpoints without blocking.
+databases==0.8.0
+
+# `aiosqlite` - lightweight async SQLite driver (useful for local dev/test DBs).
+# Requirement: only needed if you plan to use SQLite asynchronously.
+aiosqlite==0.19.0
+
+## Visualization and plotting
+# `plotly` - interactive plotting for dashboards and exploratory analysis.
+# Technique: generates browser-based charts; good for web UIs and notebooks.
+plotly==5.18.0
+
+# `matplotlib` - tried-and-true static plotting for reports and quick debug plots.
+matplotlib==3.8.2
+
+## Market data and technical analysis
+# `yfinance` - convenience wrapper to fetch historical and intraday data from Yahoo Finance.
+# Note: network access required; used in examples like `main_live.py`.
+yfinance==0.2.28
+
+# `ta` - technical analysis indicators (RSI, MACD, moving averages, etc.).
+# Technique: useful for feature generation when scoring trades or plotting indicators.
+ta==0.10.2
+
+## Utilities and config
+# `python-dotenv` - load `.env` files into environment for local configuration.
+# Requirement: helpful for managing API keys or environment-specific settings.
+python-dotenv==1.0.0
+
+# `pyyaml` - parse and write YAML configuration files (used by many projects).
+# Technique: human-friendly config file format used in `config.yaml`.
+pyyaml==6.0.1
+
+# `rich` - improved console rendering and pretty-printing for CLIs and logs.
+# Motivation: makes interactive console output and debug traces easier to read.
+rich==13.7.0
+
+## Notes and upgrade guidance
+# - If you need GPU/ML packages (torch, tensorflow), pin them separately
+#   and prefer platform-specific wheels from official channels.
+# - To install these optimized requirements, run:
+#     pip install -r requirements_optimized.txt
+# - If a package fails to install on your platform, check for a wheel or
+#   consider upgrading pip (`python -m pip install --upgrade pip wheel setuptools`).

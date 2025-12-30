@@ -1,0 +1,16 @@
+
+## requirements_minimal.txt
+# Purpose: Minimal set of packages required for core functionality and local testing.
+# Motivation: Keep install fast and low-friction for quick experiments or CI sanity checks.
+# Technique: Pin lightweight, widely available versions that work across platforms.
+
+# `numpy` - numerical backbone for pandas and basic analytics.
+numpy==1.24.3
+
+# `pandas` - primary data structure for handling historical market data.
+pandas==2.0.3
+
+# `setuptools` - ensures packaging/install utilities are present (pinned for reproducibility).
+setuptools==69.0.3
+
+# Note: This file is intentionally small; use `requirements.txt` for development or CI.
